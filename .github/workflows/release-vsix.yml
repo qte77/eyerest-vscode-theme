@@ -100,7 +100,9 @@ jobs:
             in_block && /^## \[/ { exit }
             in_block { line[++n] = $0 }
             END {
-              while (n > 0 && (line[n] ~ /^[[:space:]]*$/ || line[n] == "---")) n--
+              # Blank, `---`, or either with trailing spaces or a CR (CRLF files), as in
+              # qte77/.github publish-release.yml (tested there in tests/release/).
+              while (n > 0 && line[n] ~ /^[[:space:]]*(---)?[[:space:]]*$/) n--
               for (i = 1; i <= n; i++) print line[i]
             }
           ' CHANGELOG.md)

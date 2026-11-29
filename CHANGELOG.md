@@ -28,6 +28,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `release-vsix.yml` also drops a trailing `---` or blank line that has trailing spaces or a CR (CRLF
+  changelogs) from the release notes, the same trim as qte77/.github `publish-release.yml` (qte77/.github#84)
 - The CHANGELOG bump step searched for `## [Unreleased]` followed directly by `---`, so any bump with
   Unreleased entries failed ("Did not find"). It now matches the `## [Unreleased]` heading alone and
   moves the Unreleased entries under the new version heading
