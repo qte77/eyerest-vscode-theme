@@ -13,11 +13,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Release flow moved to the `qte77/.github` reusable workflows, pinned to the v0.1.2 tag commit (#21).
+  `bump-and-release.yml` now only opens the signed bump PR (bump-my-version 1.8.1 as before); the new
+  `tag-release.yml` tags `vX.Y.Z` on main after that PR merges, and the new `release-vsix.yml` then builds
+  the vsix on that tag (vsce pinned to 4.1.1), publishes the GitHub Release with the vsix attached and
+  moves `v0` to the tag's commit. The new `publish-release.yml` re-runs that release for a given `vX.Y.Z`
+  tag. `.github/scripts/delete_branch_pr_tag.sh` is removed: no workflow calls it any more, and the
+  reusables never delete tags
 - Claude Code `.claude/settings.json` sets `BASH_MAX_OUTPUT_LENGTH` to `15000` and
   `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` to `50` ([env vars](https://code.claude.com/docs/en/env-vars));
   `.claude/scripts/statusline.sh` is refreshed from claude-code-plugins 60388b9e: it shows context
   used and the autocompact point, and guards non-numeric input
 - Bump and Release workflow builds the vsix on Node.js 24 (was 20)
+
+### Fixed
+
+- The CHANGELOG bump step searched for `## [Unreleased]` followed directly by `---`, so any bump with
+  Unreleased entries failed ("Did not find"). It now matches the `## [Unreleased]` heading alone and
+  moves the Unreleased entries under the new version heading
 
 ### Security
 

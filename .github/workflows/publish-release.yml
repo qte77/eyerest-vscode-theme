@@ -1,0 +1,50 @@
+---
+name: Publish Release
+
+# Manual re-publish of an existing release tag, for example after the release job in
+# tag-release.yml failed: builds the vsix on that tag, publishes the Release with it and
+# moves the floating major tag (release-vsix.yml). It aborts when the Release already
+# exists, so it cannot repair a run whose publish succeeded but whose floating-tag move
+# failed: use "Re-run failed jobs" on that run instead. Runs from main only.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to publish, e.g. v0.3.1 (not the floating v0)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-tags
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    # Only vX.Y.Z is accepted: with immutable releases on, a Release published on the
+    # floating tag would freeze it for good. Only from main: the local release-vsix.yml
+    # resolves at the dispatch ref and runs with contents: write.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.check.outputs.tag }}
+    steps:
+      - name: Check the tag is a release tag
+        id: check
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::not a release tag: $TAG"; exit 1; }
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+  release:
+    needs: validate
+    uses: ./.github/workflows/release-vsix.yml
+    permissions:
+      contents: write
+    with:
+      tag: ${{ needs.validate.outputs.tag }}
