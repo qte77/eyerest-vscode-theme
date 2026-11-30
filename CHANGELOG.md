@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Re-pinned the qte77/.github reusable workflows (`bump-version.yml`, `tag-release.yml`) from v0.1.2 to the v0.1.3 tag commit: the bump stops when the base branch moved after its checkout (qte77/.github#82)
 - Release flow moved to the `qte77/.github` reusable workflows, pinned to the v0.1.2 tag commit (#21).
   `bump-and-release.yml` now only opens the signed bump PR (bump-my-version 1.8.1 as before); the new
   `tag-release.yml` tags `vX.Y.Z` on main after that PR merges, and the new `release-vsix.yml` then builds
