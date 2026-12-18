@@ -5,36 +5,25 @@ updates:
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     groups:
       npm-security-updates:
         applies-to: security-updates
         patterns:
           - "*"
       npm-version-updates:
-        applies-to: version-updates
-        patterns:
-          - "*"
-        update-types:
-          - "minor"
-          - "patch"
+        applies-to: "version-updates"
+        patterns: ["*"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     groups:
-      github-codeql-action:
-        patterns:
-          - "github/codeql-action*"
       actions-security-updates:
         applies-to: security-updates
         patterns:
           - "*"
       actions-version-updates:
-        applies-to: version-updates
-        patterns:
-          - "*"
-        update-types:
-          - "minor"
-          - "patch"
+        applies-to: "version-updates"
+        patterns: ["*"]
 ...
