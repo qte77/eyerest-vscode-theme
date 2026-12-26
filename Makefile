@@ -1,5 +1,6 @@
 .SILENT:
 .ONESHELL:
+.SHELLFLAGS := -ec
 .PHONY: help package install clean png vsix-readme
 .DEFAULT_GOAL := help
 
